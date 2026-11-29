@@ -255,7 +255,7 @@ page_head('Редактировать пластинку');
             <select name="storage_status">
                 <option value="in_stock" <?= $record['storage_status'] === 'in_stock' ? 'selected' : '' ?>>В наличии</option>
                 <option value="expected" <?= $record['storage_status'] === 'expected' ? 'selected' : '' ?>>Ожидаю</option>
-                <option value="lent_out" <?= $record['storage_status'] === 'lent_out' ? 'selected' : '' ?>>Дал послушать</option>
+                <option value="lent_out" <?= $record['storage_status'] === 'lent_out' ? 'selected' : '' ?>>Хочу!</option>
             </select>
         </div>
 
