@@ -12,7 +12,7 @@ function status_label(string $status): string
     return match ($status) {
         'in_stock' => 'В наличии',
         'expected' => 'Ожидаю',
-        'lent_out' => 'Дал послушать',
+        'lent_out' => 'Хочу!',
         default => $status,
     };
 }
