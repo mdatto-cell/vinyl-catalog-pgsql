@@ -79,9 +79,15 @@ page_head('Поиск в Discogs');
                 <div class="meta">Label: <?= e(isset($row['label'][0]) ? $row['label'][0] : '') ?></div>
 
                 <div class="actions" style="margin-top:10px;">
-                    <a class="button" href="/admin/add.php?discogs_release_id=<?= (int) ($row['id'] ?? 0) ?>">
-                        Выбрать и добавить
-                    </a>
+                    <form method="get" action="/admin/add.php" style="display:flex;gap:8px;align-items:center;margin:0;">
+                        <input type="hidden" name="discogs_release_id" value="<?= (int) ($row['id'] ?? 0) ?>">
+                        <select name="storage_status" aria-label="Статус">
+                            <?php foreach (['in_stock', 'expected', 'lent_out'] as $statusOption): ?>
+                                <option value="<?= e($statusOption) ?>" <?= $statusOption === 'in_stock' ? 'selected' : '' ?>><?= e(status_label($statusOption)) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button type="submit" class="button">Выбрать и добавить</button>
+                    </form>
 
                     <?php if (!empty($row['uri'])): ?>
                         <a

@@ -47,6 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' && !empty($_GET['discogs_release_id'])
     }
 }
 
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' && in_array($_GET['storage_status'] ?? '', ['in_stock', 'expected', 'lent_out'], true)) {
+    $form['storage_status'] = (string) $_GET['storage_status'];
+}
+
 $editorTracks = $form['tracks'] ?: parse_tracklist((string)$form['tracklist_text']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -212,7 +216,7 @@ page_head('Добавить пластинку');
             <select name="storage_status">
                 <option value="in_stock" <?= $form['storage_status'] === 'in_stock' ? 'selected' : '' ?>>В наличии</option>
                 <option value="expected" <?= $form['storage_status'] === 'expected' ? 'selected' : '' ?>>Ожидаю</option>
-                <option value="lent_out" <?= $form['storage_status'] === 'lent_out' ? 'selected' : '' ?>>Дал послушать</option>
+                <option value="lent_out" <?= $form['storage_status'] === 'lent_out' ? 'selected' : '' ?>>Хочу!</option>
             </select>
         </div>
 

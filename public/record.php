@@ -6,7 +6,7 @@ require_once __DIR__ . '/../app/tracks.php';
 require_once __DIR__ . '/../app/audio.php';
 $id=(int)($_GET['id']??0);$isAdmin=is_logged_in();
 $stmt=db()->prepare('SELECT * FROM records WHERE id=? LIMIT 1');$stmt->execute([$id]);$record=$stmt->fetch();
-if(!$record){http_response_code(404);page_head('Пластинка не найдена');echo '<main class="container" id="content"><h1>Пластинка не найдена</h1><p><a href="/">Вернуться в каталог</a></p></main>';page_foot();exit;}
+if(!$record||(!$isAdmin&&$record['storage_status']==='lent_out')){http_response_code(404);page_head('Пластинка не найдена');echo '<main class="container" id="content"><h1>Пластинка не найдена</h1><p><a href="/">Вернуться в каталог</a></p></main>';page_foot();exit;}
 $tracks=tracks_for_record($id,(string)($record['tracklist_text']??''));
 $stmt=db()->prepare('SELECT * FROM record_photos WHERE record_id=? ORDER BY is_primary DESC,sort_order,id');$stmt->execute([$id]);$photos=$stmt->fetchAll();
 $duration=tracklist_duration($tracks);
