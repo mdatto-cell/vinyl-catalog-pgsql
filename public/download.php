@@ -4,9 +4,14 @@ declare(strict_types=1);
 // Скачивание оцифровки трека: /download.php?track=ID
 // Путь берётся из record_tracks.audio_path, диск не сканируется.
 require_once __DIR__ . '/../app/audio.php';
+require_once __DIR__ . '/../app/auth.php';
 
 $trackId = (int)($_GET['track'] ?? 0);
-$stmt = db()->prepare('SELECT id, audio_path, audio_format, audio_size, audio_uploaded_at FROM record_tracks WHERE id = ? AND audio_path IS NOT NULL LIMIT 1');
+$sql = 'SELECT t.id, t.audio_path, t.audio_format, t.audio_size, t.audio_uploaded_at FROM record_tracks t JOIN records r ON r.id = t.record_id WHERE t.id = ? AND t.audio_path IS NOT NULL';
+if (!is_logged_in()) {
+    $sql .= " AND r.storage_status <> 'lent_out'";
+}
+$stmt = db()->prepare($sql . ' LIMIT 1');
 $stmt->execute([$trackId]);
 $track = $stmt->fetch();
 $file = $track ? audio_fs_path((string)$track['audio_path']) : null;
